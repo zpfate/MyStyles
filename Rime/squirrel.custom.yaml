@@ -1,0 +1,48 @@
+patch:
+  # =============================================================
+  # Rime 鼠须管 极致模拟 macOS 原生单行横向排版配置文件
+  # =============================================================
+
+  # --- 1. 核心横排排版设置 (彻底解决你的竖排问题) ---
+  style/candidate_list_layout: linear # 【核心】新版强制横排参数：linear表示候选词横向一字排开
+  style/text_orientation: horizontal  # 文字书写方向：从左到右横向排列
+  style/inline_preedit: true          # 拼音行内内嵌：输入的拼音直接显示在正文光标处，绝不在选词框上方堆叠
+
+  # --- 2. 字体与 Retina 屏幕显示优化 ---
+  style/antialiasing: true            # 开启抗锯齿，使字体边框在 Mac 视网膜屏上极度清晰
+  style/font_face: "PingFang SC"      # 候选汉字字体：选用 Mac 默认的苹方体
+  style/label_font_face: "PingFang SC" # 候选编号(1.2.3)字体：与汉字保持一致
+  style/font_point: 16                # 候选汉字的字体大小 (16号)
+  style/label_font_point: 13          # 候选编号的字体大小 (13号)
+
+  # --- 3. 选词框外观与精致间距 (1:1 复刻原生体积) ---
+  style/corner_radius: 8              # 选词框整体圆角半径：8px，边缘柔和
+  style/padding_left: 12              # 选词框左内边距
+  style/padding_right: 12             # 选词框右内边距
+  style/padding_top: 7                # 选词框上内边距
+  style/padding_bottom: 7             # 选词框下内边距，使选词框显得扁平现代
+  style/candidate_spacing: 16         # 每个候选词之间的左右间距，防止汉字挤在一起
+  menu/page_size: 5                   # 每一页只显示 5 个候选词，100% 模拟原生视觉习惯
+
+  # --- 4. 自动皮肤切换设置 ---
+  style/color_scheme: macOS_Native_Light       # 默认状态下应用“苹果原生浅色皮肤”
+  style/color_scheme_dark: macOS_Native_Dark    # 当 Mac 切换为深色模式时，自动变为暗色皮肤
+
+  # --- 5. 浅色模式/深色模式皮肤色彩定义 ---
+  preset_color_schemes/macOS_Native_Light:
+    name: "macOS Native Light"
+    back_color: 0xFFFFFF              # 选词框背景色：纯白
+    text_color: 0x000000              # 普通候选词颜色：纯黑
+    label_color: 0x666666             # 候选编号颜色：深灰
+    comment_color: 0x888888           # 词语拼音提示颜色：中灰
+    hilited_text_color: 0xFFFFFF      # 被选中的词文字颜色：纯白
+    hilited_back_color: 0xE89010      # 被选中的词背景色：苹果经典蓝色 (Accent Color)
+
+  preset_color_schemes/macOS_Native_Dark:
+    name: "macOS Native Dark"
+    back_color: 0x1E1E1E              # 选词框背景色：深灰黑
+    text_color: 0xF2F2F2              # 普通候选词颜色：接近纯白
+    label_color: 0xAAAAAA             # 候选编号颜色：淡灰
+    comment_color: 0xAAAAAA           # 词语拼音提示颜色：淡灰
+    hilited_text_color: 0xFFFFFF      # 被选中的词文字颜色：纯白
+    hilited_back_color: 0xE36C18      # 被选中的词背景色：深色模式专用蓝色
